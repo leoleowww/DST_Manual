@@ -1,0 +1,9 @@
+{
+  "install": "NODE_MAJOR=$(node -v 2>/dev/null | sed 's/^v//;s/\\..*//' || echo 0); if [ \"${NODE_MAJOR:-0}\" -lt 24 ]; then export NVM_DIR=\"${NVM_DIR:-$HOME/.nvm}\"; [ -s \"$NVM_DIR/nvm.sh\" ] || [ ! -s /opt/nvm/nvm.sh ] || export NVM_DIR=/opt/nvm; if [ -s \"$NVM_DIR/nvm.sh\" ]; then set +e; . \"$NVM_DIR/nvm.sh\" && nvm install 24 --no-progress && nvm alias default 24 && nvm use 24; rc=$?; NODE_BIN=$(dirname \"$(nvm which 24 2>/dev/null)\"); set -e; [ \"$rc\" -eq 0 ]; if [ -n \"$NODE_BIN\" ] && [ -x \"$NODE_BIN/node\" ]; then [ -w \"$NVM_DIR\" ] && ln -sfn \"$(dirname \"$NODE_BIN\")\" \"$NVM_DIR/current\"; export PATH=\"$NODE_BIN:$PATH\"; sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; touch \"$HOME/.bashrc\"; line=\"export PATH=\\\"$NODE_BIN:\\$PATH\\\"\"; grep -qxF \"$line\" \"$HOME/.bashrc\" || echo \"$line\" >> \"$HOME/.bashrc\"; fi; fi; fi; npm ci --no-audit --no-fund; [ -x .venv/bin/python ] || python3 -m venv .venv; .venv/bin/pip install --no-input --quiet -r requirements-data.txt",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ]
+}
